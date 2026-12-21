@@ -109,3 +109,20 @@ btn.addEventListener('click', () => {
   else { stopped = true; forget(); song.pause(); }
 });
 start();
+
+// Cover overlay: one tap unlocks audio reliably on mobile browsers
+const cover = document.getElementById('cover');
+const openBtn = document.querySelector('.os-open');
+if (cover && openBtn) {
+  openBtn.addEventListener('click', () => {
+    stopped = false;
+    if (song.paused) start();
+    cover.classList.add('is-open');
+    cover.setAttribute('aria-hidden', 'true');
+    openBtn.disabled = true;
+    document.body.classList.remove('os-locked');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setTimeout(() => cover.remove(), 650);
+  });
+  openBtn.focus({ preventScroll: true });
+}
