@@ -31,6 +31,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .os-timeline li{position:relative;padding:0 0 2rem 1.5rem}
 .os-timeline li::before{content:"";position:absolute;left:-7px;top:.6rem;width:12px;height:12px;background:var(--emerald);border:2px solid var(--gold);transform:rotate(45deg)}
 .os-timeline small{color:#526b51}
+.os-timeline a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .os-slider{position:relative;max-width:28rem;margin:auto}
 .os-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .os-track::-webkit-scrollbar{display:none}
