@@ -1,6 +1,6 @@
 :root{--emerald:#0d3b2e;--gold:#c9a96a;--ivory:#fbf7ec;--beige:#efe6d3;--sage:#8fa58e;--ink:#23332c}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:3rem}
+html{scroll-behavior:smooth}
 body{font:300 1rem/1.7 Montserrat,sans-serif;color:var(--ink);background:var(--ivory);text-align:center;overflow-x:hidden}
 h1,.os-names,.os-couple h2{font-family:'Great Vibes',cursive;font-weight:400}
 h2,h3,blockquote,.os-big,.os-host{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.3}
@@ -8,8 +8,6 @@ h2{font-size:2.2rem;margin-bottom:1.2rem}
 h2::after{content:"❦";display:block;color:var(--gold);font-size:1.2rem}
 h3{font-size:1.5rem}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.os-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:0 1.2rem;padding:.6rem;background:var(--emerald);border-bottom:1px solid var(--gold)}
-.os-nav a{color:var(--ivory);text-decoration:none;font-size:.85rem}
 .os-hero{min-height:92svh;display:grid;place-items:center;padding:2rem 1rem;background:var(--emerald);color:var(--ivory)}
 .os-arch{width:min(100%,30rem);padding:5rem 1.2rem 2.5rem;border:4px double var(--gold);border-radius:15rem 15rem 8px 8px;animation:os-in 1.2s ease both}
 .os-arch h1{font-size:clamp(3.8rem,18vw,6rem);line-height:1.15;color:var(--gold);margin:.8rem 0}
@@ -33,11 +31,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .os-timeline li{position:relative;padding:0 0 2rem 1.5rem}
 .os-timeline li::before{content:"";position:absolute;left:-7px;top:.6rem;width:12px;height:12px;background:var(--emerald);border:2px solid var(--gold);transform:rotate(45deg)}
 .os-timeline small{color:#526b51}
-.os-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
-.os-grid button{aspect-ratio:4/5;border:1px solid var(--gold);padding:4px;background:var(--ivory);overflow:hidden;cursor:pointer}
-.os-grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.os-grid button:hover img{transform:scale(1.05)}
-.os-grid button:disabled{cursor:default;background:var(--sage);color:var(--emerald);font:italic 1.2rem 'Cormorant Garamond',serif}
+.os-slider{position:relative;max-width:28rem;margin:auto}
+.os-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.os-track::-webkit-scrollbar{display:none}
+.os-track:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.os-track button{flex:0 0 100%;min-width:0;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;border:1px solid var(--gold);padding:5px;background:var(--ivory);overflow:hidden;cursor:pointer}
+.os-track button:focus-visible{outline-offset:-6px}
+.os-track img{width:100%;height:100%;object-fit:cover}
+.os-track button:disabled{cursor:default;background:var(--sage);color:var(--emerald);font:italic 1.5rem 'Cormorant Garamond',serif}
+.os-arrow{position:absolute;top:calc(50% - 1.4rem);width:2.8rem;height:2.8rem;border:1px solid var(--gold);border-radius:50%;background:var(--emerald);color:var(--ivory);font-size:1.6rem;cursor:pointer}
+.os-arrow[data-dir="-1"]{left:.6rem}
+.os-arrow[data-dir="1"]{right:.6rem}
+.os-dots{display:flex;justify-content:center;margin-top:.8rem}
+.os-dots button{width:2rem;height:2rem;border:0;background:none;cursor:pointer}
+.os-dots button::before{content:"";display:block;width:10px;height:10px;margin:auto;border:1px solid var(--emerald);border-radius:50%}
+.os-dots [aria-current=true]::before{background:var(--emerald)}
 .os-venues{display:grid;gap:1.5rem}
 .os-venues article{border:4px double var(--gold);padding:2rem 1rem}
 .os-venues p{margin:.8rem 0}
@@ -55,7 +63,7 @@ footer.os-sec{padding-bottom:7rem}
 [data-act=close]{top:.7rem;right:.7rem}
 [data-act=prev]{bottom:.7rem;left:25%}
 [data-act=next]{bottom:.7rem;right:25%}
-@media(min-width:700px){.os-couple{grid-template-columns:1fr auto 1fr}.os-grid{grid-template-columns:repeat(3,1fr)}.os-venues{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.os-couple{grid-template-columns:1fr auto 1fr}.os-venues{grid-template-columns:1fr 1fr}}
 @keyframes os-in{from{opacity:0;transform:translateY(20px)}}
 @keyframes os-bar{to{height:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

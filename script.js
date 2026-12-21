@@ -9,31 +9,62 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-// Gallery: missing files become a quiet placeholder and are skipped in the viewer
-const grid = document.querySelector('.os-grid');
+// Gallery slider: native scrolling gives smooth sliding and touch swipe
+const track = document.querySelector('.os-track');
+const dots = document.querySelector('.os-dots');
 const box = document.querySelector('.os-box');
 const big = box.querySelector('img');
-let current;
-for (let n = 1; n <= 6; n++) {
-  const tile = document.createElement('button');
+const TOTAL = 6;
+let current, active = 0;
+
+const go = i => {
+  active = (i + TOTAL) % TOTAL;
+  track.scrollTo({ left: active * track.clientWidth }); // CSS controls smoothness
+  mark();
+};
+const mark = () => [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === active));
+
+for (let n = 1; n <= TOTAL; n++) {
+  const slide = document.createElement('button');
   const img = new Image();
-  tile.type = 'button';
+  slide.type = 'button';
   img.alt = `Oscar and Simran, photo ${n}`;
   img.loading = 'lazy';
-  img.onerror = () => { tile.disabled = true; tile.textContent = 'Photo coming soon'; };
+  img.onerror = () => { slide.disabled = true; slide.textContent = 'Photo coming soon'; };
   img.src = `assets/gallery/gallery-0${n}.jpg`;
-  tile.append(img);
-  tile.onclick = () => { show(tile); box.showModal(); };
-  grid.append(tile);
+  slide.append(img);
+  slide.onclick = () => { show(slide); box.showModal(); };
+  track.append(slide);
+
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.setAttribute('aria-label', `Go to photo ${n}`);
+  dot.onclick = () => go(n - 1);
+  dots.append(dot);
 }
-function show(tile) {
-  current = tile;
-  const img = tile.querySelector('img');
+mark();
+
+document.querySelectorAll('.os-arrow').forEach(b => b.onclick = () => go(active + Number(b.dataset.dir)));
+track.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+});
+// Update the dots after a swipe, once scrolling settles
+let settle;
+track.addEventListener('scroll', () => {
+  clearTimeout(settle);
+  settle = setTimeout(() => { active = Math.round(track.scrollLeft / track.clientWidth); mark(); }, 100);
+});
+addEventListener('resize', () => go(active));
+
+function show(slide) {
+  current = slide;
+  const img = slide.querySelector('img');
   big.src = img.src;
   big.alt = img.alt;
 }
 function step(dir) {
-  const list = [...grid.querySelectorAll('button:not(:disabled)')];
+  const list = [...track.querySelectorAll('button:not(:disabled)')];
   show(list[(list.indexOf(current) + dir + list.length) % list.length]);
 }
 box.addEventListener('click', e => {
@@ -46,6 +77,13 @@ box.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
 });
+let startX;
+box.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+box.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+box.addEventListener('close', () => go([...track.children].indexOf(current)));
 
 // Music: starts only when the visitor taps
 const song = document.getElementById('song');

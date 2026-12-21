@@ -11,9 +11,6 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<nav class="os-nav" aria-label="Main">
-  <a href="#invitation">Invitation</a><a href="#functions">Functions</a><a href="#gallery">Gallery</a><a href="#venue">Venue</a>
-</nav>
 <main>
 <header class="os-hero" id="home">
   <div class="os-arch">
@@ -66,7 +63,12 @@
 
 <section class="os-sec os-soft" id="gallery">
   <h2>Gallery</h2>
-  <div class="os-grid"></div>
+  <div class="os-slider" role="region" aria-roledescription="carousel" aria-label="Wedding photos">
+    <div class="os-track" tabindex="0"></div>
+    <button type="button" class="os-arrow" data-dir="-1" aria-label="Previous slide">‹</button>
+    <button type="button" class="os-arrow" data-dir="1" aria-label="Next slide">›</button>
+  </div>
+  <div class="os-dots"></div>
 </section>
 
 <section class="os-sec" id="venue">
