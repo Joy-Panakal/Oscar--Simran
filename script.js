@@ -85,17 +85,27 @@ box.addEventListener('touchend', e => {
 });
 box.addEventListener('close', () => go([...track.children].indexOf(current)));
 
-// Music: starts only when the visitor taps
+// Music: play on opening. If the browser blocks that, start at the visitor's first tap.
 const song = document.getElementById('song');
 const btn = document.querySelector('.os-music');
 const label = btn.querySelector('span');
 const state = (playing, text) => { btn.setAttribute('aria-pressed', playing); label.textContent = text; };
-const missing = () => state(false, 'Music unavailable');
-song.addEventListener('error', missing);
-song.addEventListener('playing', () => state(true, 'Pause music'));
-song.addEventListener('pause', () => { if (!song.error) state(false, 'Play music'); });
-btn.addEventListener('click', () => {
-  if (song.error) song.load(); // retry after a failed load
-  if (song.paused || song.error) song.play().catch(missing);
-  else song.pause();
+const gestures = ['click', 'touchend', 'keydown'];
+let stopped = false; // true once the visitor taps Stop
+
+const start = () => song.play().catch(err => {
+  if (err.name !== 'NotAllowedError') state(false, 'Music unavailable');
 });
+const firstTap = e => { if (!stopped && !btn.contains(e.target)) start(); };
+const forget = () => gestures.forEach(g => document.removeEventListener(g, firstTap, true));
+gestures.forEach(g => document.addEventListener(g, firstTap, true));
+
+song.addEventListener('playing', () => { forget(); state(true, 'Stop music'); });
+song.addEventListener('pause', () => state(false, 'Play music'));
+song.addEventListener('error', () => state(false, 'Music unavailable'));
+btn.addEventListener('click', () => {
+  if (song.error) song.load();
+  if (song.paused) { stopped = false; start(); }
+  else { stopped = true; forget(); song.pause(); }
+});
+start();
