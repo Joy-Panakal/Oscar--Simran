@@ -14,7 +14,7 @@ const track = document.querySelector('.os-track');
 const dots = document.querySelector('.os-dots');
 const box = document.querySelector('.os-box');
 const big = box.querySelector('img');
-const TOTAL = 6;
+const TOTAL = 4;
 let current, active = 0;
 
 const go = i => {
